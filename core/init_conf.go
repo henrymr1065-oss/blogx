@@ -18,6 +18,7 @@ type Config struct {
 	System System `yaml:"system"`
 }
 
+// test push
 func ReadConf() {
 	byteData, err := os.ReadFile(confPath)
 	if err != nil {
