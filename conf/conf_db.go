@@ -15,3 +15,7 @@ type DB struct {
 func (db *DB) DSN() string {
 	return fmt.Sprintf("%s:%s@tcp(%s:%s)/%s?charset=utf8&parseTime=True&loc=Local", db.User, db.Password, db.Host, db.Port, db.DB)
 }
+
+func (db DB) Empty() bool {
+	return db.User == "" && db.Password == "" && db.Host == "" && db.Port == "" && db.DB == ""
+}
